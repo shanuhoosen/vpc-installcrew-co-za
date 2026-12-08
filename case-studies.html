@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07080b">
+<title>Case Studies | The Install Crew</title>
+<meta name="description" content="Case studies from The Install Crew: theatre, studio, church and school lighting, audio-visual, architectural, solar and back-up power installations across South Africa and neighbouring countries.">
+<meta name="author" content="The Install Crew">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Case Studies | The Install Crew">
+<meta property="og:description" content="Case studies from The Install Crew: theatre, studio, church and school lighting, audio-visual, architectural, solar and back-up power installations across South Africa and neighbouring countries.">
+<meta property="og:image" content="./assets/og.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        stage: {DEFAULT:'#0d0f14', 950:'#07080b', 900:'#0d0f14', 800:'#151820', 700:'#1e222c', 600:'#2c313d'},
+        ink:   {DEFAULT:'#3d4350', 500:'#555c6a'},
+        paper: '#f4f5f7',
+        line:  '#d9dde4',
+        beam:  {DEFAULT:'#2b7bb9', 300:'#8cc4ee', 600:'#2b7bb9', 700:'#1f5a87', 800:'#174566'},
+        tung:  '#ffc55a'
+      },
+      fontFamily: {
+        display: ['Poppins', 'system-ui', 'sans-serif'],
+        sans:    ['"PT Sans"', 'system-ui', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+  body { font-family:"PT Sans", system-ui, sans-serif; color:#3d4350; background:#fff; font-size:1.0625rem; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,h4,.font-display { font-family:Poppins, system-ui, sans-serif; letter-spacing:-.015em; }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px) } to { opacity:1; transform:translateY(0) } }
+  @keyframes popIn { from { opacity:0; transform:scale(.96) } to { opacity:1; transform:scale(1) } }
+  @keyframes sway { from { transform:rotate(var(--a)) } to { transform:rotate(var(--b)) } }
+  @keyframes dash { to { stroke-dashoffset:-26 } }
+  @keyframes pulse { 0% { transform:scale(1); opacity:.7 } 100% { transform:scale(2.6); opacity:0 } }
+  .fade-up { animation:fadeUp .8s cubic-bezier(.23,1,.32,1) both; }
+  .d1 { animation-delay:.08s } .d2 { animation-delay:.18s } .d3 { animation-delay:.3s } .d4 { animation-delay:.42s }
+
+  /* Content is visible without JavaScript: the reveal only arms once the script has run. */
+  .js .reveal { opacity:0; transform:translateY(26px); transition:opacity .5s cubic-bezier(.23,1,.32,1), transform .5s cubic-bezier(.23,1,.32,1); }
+  .js .reveal.in { opacity:1; transform:none; }
+  .reveal.r2 { transition-delay:.08s } .reveal.r3 { transition-delay:.16s }
+
+  /* Signature motif: the truss. Two rails and a lattice, the thing every one of these rigs hangs from. */
+  .truss, .cue { display:block; height:14px; color:#5b6474; border-top:2px solid currentColor; border-bottom:2px solid currentColor;
+    background:repeating-linear-gradient(55deg, transparent 0 8px, currentColor 8px 9.5px, transparent 9.5px 17px), repeating-linear-gradient(-55deg, transparent 0 8px, currentColor 8px 9.5px, transparent 9.5px 17px); pointer-events:none; }
+  .truss { width:100%; }
+  .cue { width:92px; height:12px; color:#0d0f14; }
+  .on-dark .cue, #hero .cue { color:#fff; }
+
+  /* Hero: the company's own photograph of the Mandela Stage, with beams sweeping from above */
+  .hero-bg { background-size:cover; background-position:center; }
+  /* Parallax: the photograph stays put while the page scrolls over it (iOS ignores fixed attachment, so phones get a normal background) */
+  .parallax { background-size:cover; background-position:center; background-attachment:fixed; }
+  @media (max-width:768px) { .parallax { background-attachment:scroll; } }
+  .hero-overlay { background:linear-gradient(95deg, rgba(7,8,11,.96) 0%, rgba(7,8,11,.9) 38%, rgba(7,8,11,.55) 68%, rgba(7,8,11,.3) 100%); }
+  .hero-overlay-inner { background:linear-gradient(180deg, rgba(7,8,11,.72) 0%, rgba(7,8,11,.78) 40%, rgba(7,8,11,.95) 100%); }
+  @media (max-width:1023px) { .hero-overlay { background:linear-gradient(180deg, rgba(7,8,11,.62) 0%, rgba(7,8,11,.86) 36%, rgba(7,8,11,.95) 100%); } }
+  .beams { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+  .beam { position:absolute; top:-4%; width:34vmax; height:118%; margin-left:-17vmax; transform-origin:50% 0; clip-path:polygon(48% 0, 52% 0, 100% 100%, 0 100%);
+    background:linear-gradient(to bottom, rgba(140,196,238,.2), rgba(140,196,238,0) 80%); filter:blur(5px); animation:sway 11s ease-in-out infinite alternate; }
+  .beam.warm { background:linear-gradient(to bottom, rgba(255,197,90,.16), rgba(255,197,90,0) 78%); }
+  .hero-fade { height:110px; background:linear-gradient(to bottom, rgba(255,255,255,0), #fff); pointer-events:none; }
+  .chip { display:inline-flex; align-items:center; gap:.5rem; font-size:.86rem; font-weight:700; color:#fff; padding:.5rem .95rem; border-radius:999px; background:rgba(7,8,11,.72); border:1px solid rgba(255,255,255,.24); }
+  .chip i { color:#ffc55a; }
+
+  /* Nav: transparent over the hero, dark glass once scrolled */
+  #main-nav { transition:background-color .3s cubic-bezier(.23,1,.32,1), box-shadow .3s cubic-bezier(.23,1,.32,1), padding .3s cubic-bezier(.23,1,.32,1); }
+  #main-nav:not(.scrolled) { background:linear-gradient(to bottom, rgba(7,8,11,.7), rgba(7,8,11,0)); }
+  #main-nav.scrolled { background:rgba(13,15,20,.84); backdrop-filter:blur(20px) saturate(170%); -webkit-backdrop-filter:blur(20px) saturate(170%); box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 12px 26px -18px rgba(0,0,0,.7); padding-top:.55rem; padding-bottom:.55rem; }
+  #main-nav::after { content:''; position:absolute; left:0; right:0; top:100%; height:10px; pointer-events:none; opacity:0; background:linear-gradient(to bottom, rgba(7,8,11,.14), rgba(7,8,11,0)); transition:opacity .3s cubic-bezier(.23,1,.32,1); }
+  #main-nav.scrolled::after { opacity:1; }
+  .nav-link { position:relative; display:inline-flex; align-items:center; min-height:44px; color:#fff; font-weight:700; }
+  .nav-link::after { content:''; position:absolute; left:0; bottom:6px; width:0; height:2px; background:#ffc55a; transition:width .25s cubic-bezier(.23,1,.32,1); }
+  .nav-link[aria-current="page"]::after { width:100%; }
+  #mobile-menu { max-height:0; overflow:hidden; transition:max-height .4s cubic-bezier(.23,1,.32,1); }
+  #mobile-menu > div { opacity:0; transform:translateY(-8px) scale(.98); transform-origin:top center; transition:opacity .16s ease-out, transform .16s ease-out; }
+  #mobile-menu.open { max-height:calc(100svh - 64px); overflow-y:auto; }
+  #mobile-menu.open > div { opacity:1; transform:none; transition:opacity .26s cubic-bezier(.23,1,.32,1) .06s, transform .28s cubic-bezier(.23,1,.32,1) .06s; }
+  #main-nav.menu-open { background:rgba(13,15,20,.92); }
+  .burger-line { display:block; width:22px; height:2px; border-radius:2px; background:#fff; transition:transform .28s cubic-bezier(.23,1,.32,1), opacity .2s ease-out; }
+  #burger.open .l1 { transform:translateY(6px) rotate(45deg); }
+  #burger.open .l2 { opacity:0; }
+  #burger.open .l3 { transform:translateY(-6px) rotate(-45deg); }
+
+  /* Buttons: the logo is black and white, so the buttons are too */
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:48px; border-radius:8px; font-weight:700; font-size:1rem; transition:transform .2s cubic-bezier(.23,1,.32,1), box-shadow .2s ease-out, background-color .2s ease-out, border-color .2s ease-out; }
+  .btn-white { background:#fff; color:#07080b; box-shadow:0 8px 24px -10px rgba(255,255,255,.4); }
+  .btn-ink { background:#0d0f14; color:#fff; box-shadow:0 8px 24px -10px rgba(13,15,20,.6); }
+  .btn-outline { border:1.5px solid rgba(255,255,255,.7); color:#fff; background:rgba(7,8,11,.6); }
+  .btn-line { border:1.5px solid #0d0f14; color:#0d0f14; background:#fff; }
+  .tlink { color:#1f5a87; font-weight:700; text-decoration:underline; text-decoration-color:rgba(31,90,135,.4); text-underline-offset:4px; transition:text-decoration-color .2s ease-out; }
+
+  /* The rig: six fixtures on one truss, one beam for each kind of venue */
+  .rig-col { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding-bottom:1.6rem; }
+  .can { position:relative; width:20px; height:24px; background:#3a4150; border-radius:3px 3px 10px 10px; }
+  .can::after { content:''; position:absolute; left:3px; right:3px; bottom:-2px; height:5px; border-radius:50%; background:#ffc55a; box-shadow:0 0 12px 3px rgba(255,197,90,.8); }
+  .cone { width:100%; max-width:150px; height:104px; background:linear-gradient(to bottom, rgba(255,197,90,.6), rgba(255,197,90,.06)); clip-path:polygon(46% 0, 54% 0, 92% 100%, 8% 100%); }
+  .spot { width:64px; height:64px; margin-top:-16px; border-radius:50%; background:#fff; color:#07080b; display:flex; align-items:center; justify-content:center; font-size:1.4rem; box-shadow:0 0 0 6px rgba(255,197,90,.2), 0 0 36px rgba(255,197,90,.5); }
+  .rig-lbl { margin-top:.9rem; padding:0 .3rem; font-weight:700; color:#fff; line-height:1.25; }
+  .js .rig-wrap .cone, .js .rig-wrap .can::after { opacity:0; transition:opacity .45s ease-out; transition-delay:calc(var(--i) * .13s + .25s); }
+  .js .rig-wrap .spot { transform:scale(.92); box-shadow:none; transition:transform .45s cubic-bezier(.23,1,.32,1), box-shadow .45s ease-out; transition-delay:calc(var(--i) * .13s + .25s); }
+  .js .rig-wrap.in .cone, .js .rig-wrap.in .can::after { opacity:1; }
+  .js .rig-wrap.in .spot { transform:none; box-shadow:0 0 0 6px rgba(255,197,90,.2), 0 0 36px rgba(255,197,90,.5); }
+
+  /* Services desk: eleven faders, the chosen one pushed up */
+  .desk { display:none; }
+  @media (min-width:640px) { .desk { display:flex; gap:2px; padding:1.5rem 1.2rem 1.1rem; border-radius:12px; background:#151820; border:1px solid rgba(255,255,255,.1); } }
+  .fader { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:.8rem; padding:.3rem 0 .2rem; color:#b9c1cf; font-size:1.05rem; border-radius:8px; transition:color .2s ease-out; }
+  .slot { position:relative; width:6px; height:132px; border-radius:3px; background:#2c313d; }
+  .slot::before { content:''; position:absolute; inset:0; border-radius:3px; background:#ffc55a; transform:scaleY(.08); transform-origin:bottom; transition:transform .45s cubic-bezier(.23,1,.32,1); }
+  .knob { position:absolute; left:50%; bottom:-7px; width:30px; height:14px; margin-left:-15px; border-radius:3px; background:#8a93a3; border-top:2px solid rgba(255,255,255,.5); transform:translateY(-10px); transition:transform .45s cubic-bezier(.23,1,.32,1), background-color .25s ease-out, box-shadow .25s ease-out; }
+  .fader[aria-selected="true"] { color:#ffc55a; }
+  .fader[aria-selected="true"] .slot::before { transform:scaleY(.93); }
+  .fader[aria-selected="true"] .knob { transform:translateY(-122px); background:#fff; box-shadow:0 0 18px rgba(255,197,90,.75); }
+  .svc-pill { display:inline-flex; align-items:center; min-height:42px; padding:.35rem .95rem; border-radius:999px; font-size:.92rem; font-weight:700; color:#fff; background:#151820; border:1px solid rgba(255,255,255,.28); transition:background-color .2s ease-out, color .2s ease-out, border-color .2s ease-out; }
+  .svc-pill[aria-selected="true"] { background:#fff; color:#07080b; border-color:#fff; }
+  .svc-panel { padding:1.6rem 0; border-top:1px solid rgba(255,255,255,.14); }
+  .js .svc-panel { display:none; padding:0; border:0; }
+  .js .svc-panel.on { display:block; animation:popIn .35s cubic-bezier(.23,1,.32,1) both; }
+  .seen { display:inline-flex; align-items:center; gap:.6rem; min-height:40px; color:#fff; font-weight:700; text-decoration:underline; text-decoration-color:rgba(255,255,255,.4); text-underline-offset:4px; transition:text-decoration-color .2s ease-out; }
+  .seen i { color:#ffc55a; }
+
+  /* Timeline */
+  .path-line { stroke:#0d0f14; stroke-width:1.5; stroke-dasharray:5 8; fill:none; animation:dash 1.8s linear infinite; }
+  .year { display:inline-flex; align-items:center; justify-content:center; min-width:92px; height:52px; padding:0 1rem; border-radius:999px; background:#0d0f14; color:#fff; font-family:Poppins, system-ui, sans-serif; font-weight:700; font-size:1.25rem; box-shadow:0 0 0 8px #f4f5f7; }
+
+  /* Case-study tiles: photograph above, caption on solid ground */
+  .tile { display:flex; flex-direction:column; border-radius:12px; overflow:hidden; background:#151820; border:1px solid rgba(255,255,255,.12); transition:transform .3s cubic-bezier(.23,1,.32,1), border-color .3s ease-out, opacity .5s cubic-bezier(.23,1,.32,1); }
+  .tile[hidden] { display:none; }
+  .tile-img { display:block; overflow:hidden; aspect-ratio:3/2; background:#07080b; }
+  .tile-img img { width:100%; height:100%; object-fit:cover; transition:transform .5s cubic-bezier(.23,1,.32,1); }
+  .tile-cap { position:relative; display:flex; flex-direction:column; gap:.3rem; padding:1.1rem 4rem 1.2rem 1.2rem; }
+  .tile-title { font-family:Poppins, system-ui, sans-serif; font-weight:700; color:#fff; font-size:1.08rem; line-height:1.25; }
+  .tile-meta { font-size:.9rem; color:#c9d0dc; }
+  .tile-go { position:absolute; right:1.1rem; top:50%; margin-top:-18px; width:36px; height:36px; border-radius:50%; background:#fff; color:#07080b; display:flex; align-items:center; justify-content:center; font-size:.8rem; transition:transform .25s cubic-bezier(.23,1,.32,1); }
+  @media (min-width:1024px) {
+    .tile-big { grid-column:span 2; grid-row:span 2; }
+    .tile-big .tile-img { position:relative; flex:1; aspect-ratio:auto; min-height:300px; }
+    .tile-big .tile-img img { position:absolute; inset:0; }
+    .tile-big .tile-title { font-size:1.5rem; }
+  }
+  .cat-btn { display:inline-flex; align-items:center; min-height:44px; padding:.4rem 1.05rem; border-radius:999px; font-weight:700; font-size:.95rem; color:#fff; background:#151820; border:1px solid rgba(255,255,255,.28); transition:background-color .2s ease-out, color .2s ease-out, border-color .2s ease-out; }
+  .cat-btn[aria-pressed="true"] { background:#fff; color:#07080b; border-color:#fff; }
+  .cat-n { margin-left:.55rem; font-size:.82rem; }
+
+  /* Figures a case study states */
+  .spec { display:grid; grid-template-columns:repeat(2, 1fr); gap:1px; border-radius:12px; overflow:hidden; background:#2c313d; }
+  .spec-cell { padding:1.5rem 1.3rem; background:#0d0f14; }
+  .spec-cell:last-child:nth-child(odd) { grid-column:span 2; }
+  @media (min-width:1024px) { .spec { grid-template-columns:repeat(var(--n), 1fr); } .spec-cell:last-child:nth-child(odd) { grid-column:auto; } }
+  .spec-val { font-family:Poppins, system-ui, sans-serif; font-weight:700; font-size:clamp(1.55rem, 3.2vw, 2.3rem); line-height:1.05; color:#fff; letter-spacing:-.02em; }
+  .spec-key { margin-top:.55rem; font-size:.95rem; line-height:1.4; color:#c9d0dc; }
+
+  /* Equipment plot: one lamp per unit */
+  .plot { position:relative; border-radius:14px; background:#0d0f14; padding-bottom:2rem; overflow:hidden; }
+  .plot figcaption { padding:1.8rem 1.6rem 0; }
+  .plot-grid { display:grid; gap:2rem; padding:1.8rem 1.6rem 0; }
+  @media (min-width:1024px) { .plot-grid { grid-template-columns:repeat(var(--n), 1fr); gap:2.5rem; } }
+  .plot-dots { display:flex; flex-wrap:wrap; gap:5px; max-width:230px; }
+  .plot-dots i { width:12px; height:12px; border-radius:50%; background:#ffc55a; box-shadow:0 0 8px rgba(255,197,90,.6); }
+  .plot-txt { display:block; margin-top:.5rem; color:#dfe4ec; }
+  .plot-txt b { font-family:Poppins, system-ui, sans-serif; color:#fff; }
+  .flow { display:flex; flex-direction:column; gap:.6rem; border-radius:14px; background:#0d0f14; padding:1.6rem; }
+  .flow-node { flex:1; display:flex; flex-direction:column; align-items:center; text-align:center; gap:.35rem; padding:1.4rem 1rem; border-radius:10px; background:#151820; border:1px solid rgba(255,255,255,.12); }
+  .flow-ico { width:56px; height:56px; border-radius:50%; background:#ffc55a; color:#07080b; display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:.4rem; }
+  .flow-val { font-family:Poppins, system-ui, sans-serif; font-weight:700; font-size:1.45rem; color:#fff; line-height:1.1; }
+  .flow-lbl { color:#c9d0dc; }
+  .flow-arrow { display:flex; align-items:center; justify-content:center; color:#ffc55a; }
+  .flow-arrow i { transform:rotate(90deg); }
+  @media (min-width:1024px) { .flow { flex-direction:row; align-items:stretch; } .flow-arrow i { transform:none; } }
+
+  /* Case-study text */
+  .prose-case p { max-width:70ch; margin-top:1.25rem; font-size:1.1rem; line-height:1.75; color:#3d4350; }
+  .prose-case p.lead { max-width:60ch; margin-top:0; font-size:1.3rem; line-height:1.6; color:#0d0f14; }
+  .quote { max-width:66ch; margin:2.2rem 0; padding:1.2rem 0 0; border-top:3px solid #0d0f14; font-family:Poppins, system-ui, sans-serif; font-weight:600; font-size:1.14rem; line-height:1.6; color:#0d0f14; }
+  .on-dark .quote { border-color:#ffc55a; color:#fff; }
+  .shot { margin:2.2rem 0; }
+  .shot img { width:100%; height:auto; border-radius:12px; }
+  .shot-tall img { max-width:420px; }
+  .pager { display:flex; align-items:center; gap:1rem; min-height:76px; padding:1rem 1.3rem; border:1.5px solid #d9dde4; border-radius:12px; color:#0d0f14; background:#fff; transition:border-color .2s ease-out, transform .2s cubic-bezier(.23,1,.32,1); }
+  .pager-next { justify-content:flex-end; text-align:right; }
+  .pager-k { display:block; font-size:.88rem; font-weight:700; color:#555c6a; }
+  .pager-t { display:block; font-family:Poppins, system-ui, sans-serif; font-weight:700; line-height:1.3; }
+
+  /* Reach */
+  .reach-border { stroke:rgba(255,255,255,.22); stroke-width:1; stroke-dasharray:3 6; }
+  .reach-country { font-family:Poppins, system-ui, sans-serif; font-weight:600; font-size:13px; fill:#c9d0dc; }
+  .reach-line { stroke:#ffc55a; stroke-width:1.6; stroke-dasharray:5 8; animation:dash 2s linear infinite; }
+  .reach-dot { fill:#fff; }
+  .reach-base { fill:#ffc55a; }
+  .reach-pulse { fill:#ffc55a; transform-box:fill-box; transform-origin:center; animation:pulse 2.4s ease-out infinite; }
+  .reach-lbl { font-family:Poppins, system-ui, sans-serif; font-weight:700; font-size:15px; fill:#fff; }
+  .reach-sub { font-family:"PT Sans", system-ui, sans-serif; font-size:13px; fill:#c9d0dc; }
+  .place { display:grid; grid-template-columns:auto 1fr; gap:.2rem 1.1rem; align-items:center; padding:1rem 0; border-top:1px solid #d9dde4; }
+  .place .ico { grid-row:span 2; width:46px; height:46px; border-radius:50%; background:#0d0f14; color:#ffc55a; display:flex; align-items:center; justify-content:center; }
+  .place-name { font-family:Poppins, system-ui, sans-serif; font-weight:700; color:#0d0f14; font-size:1.08rem; }
+
+  .field { width:100%; border:1.5px solid #aab1bd; border-radius:8px; padding:.8rem 1rem; font:inherit; font-size:1rem; background:#fff; color:#0d0f14; transition:border-color .2s ease-out, box-shadow .2s ease-out; }
+  .field:focus { outline:none; border-color:#0d0f14; box-shadow:0 0 0 4px rgba(43,123,185,.3); }
+  .label { display:block; font-size:.92rem; font-weight:700; color:#0d0f14; margin-bottom:.4rem; }
+  .form-status { display:none; }
+  .form-status.show { display:block; }
+
+  /* Floating chrome: glass */
+  #to-top { opacity:0; pointer-events:none; transform:translateY(10px) scale(.92); background:rgba(13,15,20,.62); backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%); box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 10px 24px -8px rgba(0,0,0,.5); transition:opacity .24s cubic-bezier(.23,1,.32,1), transform .26s cubic-bezier(.23,1,.32,1); }
+  #to-top.show { opacity:1; pointer-events:auto; transform:none; }
+  #call-float { position:fixed; left:22px; bottom:22px; z-index:9998; width:56px; height:56px; border-radius:50%; background:#1f5a87; color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; box-shadow:0 6px 22px rgba(31,90,135,.5); transition:transform .22s cubic-bezier(.23,1,.32,1), box-shadow .2s ease-out; }
+  #call-float .tip { position:absolute; left:66px; white-space:nowrap; background:rgba(7,8,11,.74); backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%); box-shadow:inset 0 1px 0 rgba(255,255,255,.14); color:#fff; font-size:.86rem; font-weight:700; padding:.45rem .8rem; border-radius:8px; opacity:0; pointer-events:none; transform:scale(.96) translateX(-4px); transition:opacity .2s ease-out, transform .22s cubic-bezier(.23,1,.32,1); }
+
+  section[id] { scroll-margin-top:84px; }
+  section p, section blockquote { max-width:66ch; }
+  .text-center > p, p.mx-auto { margin-left:auto; margin-right:auto; }
+  .flink { transition:color .2s ease-out; }
+  .soc { transition:background-color .2s ease-out; }
+
+  /* Design gate: craft floor (BUILD_RULES.md section 10) */
+  html { -webkit-tap-highlight-color:transparent; }
+  ::selection { background:#ffc55a; color:#07080b; }
+  :focus-visible { outline:3px solid #1f5a87; outline-offset:3px; border-radius:6px; }
+  .on-dark :focus-visible, #hero :focus-visible, #main-nav :focus-visible, footer :focus-visible { outline-color:#ffc55a; }
+  .btn:active, #to-top:active, #burger:active, .fader:active, .svc-pill:active, .cat-btn:active, .tile:active, .pager:active, #call-float:active { transform:scale(.97); }
+  @media (hover:hover) {
+    .nav-link:hover::after { width:100%; }
+    .btn-white:hover { transform:translateY(-2px); background:#e9ecf1; }
+    .btn-ink:hover { transform:translateY(-2px); background:#1e222c; }
+    .btn-outline:hover { transform:translateY(-2px); background:rgba(7,8,11,.85); border-color:#fff; }
+    .btn-line:hover { transform:translateY(-2px); background:#f4f5f7; }
+    .tlink:hover { text-decoration-color:#1f5a87; }
+    .seen:hover { text-decoration-color:#fff; }
+    .fader:hover { color:#fff; }
+    .fader[aria-selected="true"]:hover { color:#ffc55a; }
+    .svc-pill:hover, .cat-btn:hover { border-color:#fff; }
+    .tile:hover, .js .tile.reveal.in:hover { transform:translateY(-4px); border-color:rgba(255,255,255,.45); }
+    .tile:hover .tile-img img { transform:scale(1.04); }
+    .tile:hover .tile-go { transform:translateX(3px); }
+    .pager:hover { border-color:#0d0f14; transform:translateY(-2px); }
+    #call-float:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(31,90,135,.65); }
+    #call-float:hover .tip { opacity:1; transform:none; }
+    .flink:hover { color:#fff; }
+    .soc:hover { background:rgba(255,255,255,.22); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    #main-nav.scrolled, #main-nav.menu-open { background:#0d0f14 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+    #to-top { background:#0d0f14 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+    #call-float .tip { background:#07080b !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+    #chatbot-window { background:#fff !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+  }
+  @media (prefers-contrast: more) {
+    #main-nav, #main-nav.scrolled, #main-nav.menu-open { background:#07080b !important; border-bottom:2px solid #fff; }
+    #to-top { background:#07080b !important; border:2px solid #fff; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; animation-delay:0s !important; transition-duration:.01ms !important; transition-delay:0s !important; scroll-behavior:auto !important; }
+    .js .reveal { opacity:1 !important; transform:none !important; }
+    .fade-up { animation:none !important; opacity:1; transform:none; }
+    .beam, .path-line, .reach-line, .reach-pulse { animation:none !important; }
+    .parallax { background-attachment:scroll; }
+    .reach-pulse { display:none; }
+    .js .rig-wrap .cone, .js .rig-wrap .can::after { opacity:1 !important; }
+    .js .rig-wrap .spot { transform:none !important; }
+    #mobile-menu > div { transform:none; }
+  }
+#chatbot-window{background:rgba(255,255,255,.9) !important;backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 24px 60px -18px rgba(7,8,11,.5) !important;}</style>
+  <link rel="icon" href="./assets/favicon.png">
+  <link rel="shortcut icon" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  </head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav id="main-nav" class="fixed top-0 inset-x-0 z-50 py-4">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between gap-6">
+    <a href="index.html" class="shrink-0" aria-label="The Install Crew home">
+      <img src="./assets/logo-white.png" alt="The Install Crew" width="373" height="170" class="h-12 sm:h-14 w-auto">
+    </a>
+    <div class="hidden lg:flex items-center gap-9 whitespace-nowrap">
+      <a href="index.html#services" class="nav-link">Services</a>
+      <a href="index.html#about" class="nav-link">About us</a>
+      <a href="case-studies.html" class="nav-link" aria-current="page">Case studies</a>
+      <a href="index.html#reach" class="nav-link">Where we work</a>
+      <a href="#contact" class="nav-link">Contact us</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="tel:+27117945023" class="hidden sm:inline-flex btn btn-white px-5 whitespace-nowrap"><i class="fas fa-phone text-sm"></i> 011 794 5023</a>
+      <button id="burger" class="lg:hidden shrink-0 w-11 h-11 flex flex-col items-center justify-center gap-[4px]" aria-label="Open menu" aria-expanded="false">
+        <span class="burger-line l1"></span><span class="burger-line l2"></span><span class="burger-line l3"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="lg:hidden">
+    <div class="px-5 py-4 flex flex-col text-white font-bold border-t border-white/15">
+      <a href="index.html#services" class="mobile-link py-3">Services</a>
+      <a href="index.html#about" class="mobile-link py-3">About us</a>
+      <a href="case-studies.html" class="mobile-link py-3">Case studies</a>
+      <a href="index.html#reach" class="mobile-link py-3">Where we work</a>
+      <a href="#contact" class="mobile-link py-3">Contact us</a>
+      <a href="tel:+27117945023" class="mobile-link btn btn-white px-5 mt-3"><i class="fas fa-phone text-sm"></i> 011 794 5023</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ============ HERO ============ -->
+<section id="hero" class="relative min-h-[72svh] flex items-end overflow-hidden bg-stage-950">
+  <div class="hero-bg parallax absolute inset-0" style="background-image:url('./assets/cs-3ci-lit-up-stairways-1.webp')"></div>
+  <div class="hero-overlay hero-overlay-inner absolute inset-0"></div>
+  <div class="relative z-20 max-w-7xl mx-auto px-5 lg:px-8 pt-36 pb-16 lg:pb-20 w-full">
+    <nav class="fade-up d1 flex flex-wrap items-center gap-2 text-sm font-bold text-white" aria-label="Breadcrumb"><a href="index.html" class="inline-flex items-center min-h-[40px] underline underline-offset-4">Home</a><i class="fas fa-chevron-right text-[.6rem]"></i><span>Case studies</span></nav>
+    <h1 class="fade-up d2 mt-3 font-display font-bold text-white text-[2.5rem] leading-[1.04] sm:text-6xl max-w-4xl">Case Studies</h1>
+    <div class="cue mt-7"></div>
+    <p class="fade-up d3 mt-6 text-lg text-white/90 max-w-xl leading-relaxed">Theatres, studios, churches, schools, homes and businesses, across South Africa and in neighbouring countries.</p>
+  </div>
+</section>
+
+<!-- ============ ALL CASES ============ -->
+<section id="cases" class="on-dark relative py-16 lg:py-24 bg-stage-950 text-white overflow-hidden">
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="flex flex-wrap gap-2.5 reveal" role="group" aria-label="Filter case studies by kind of work"><button type="button" class="cat-btn" data-cat="all" aria-pressed="true">All <span class="cat-n">18</span></button><button type="button" class="cat-btn" data-cat="theatre" aria-pressed="false">Theatres <span class="cat-n">2</span></button><button type="button" class="cat-btn" data-cat="studio" aria-pressed="false">Studios <span class="cat-n">3</span></button><button type="button" class="cat-btn" data-cat="church" aria-pressed="false">Churches <span class="cat-n">3</span></button><button type="button" class="cat-btn" data-cat="education" aria-pressed="false">Education <span class="cat-n">3</span></button><button type="button" class="cat-btn" data-cat="power" aria-pressed="false">Solar and power <span class="cat-n">4</span></button><button type="button" class="cat-btn" data-cat="architectural" aria-pressed="false">Architectural <span class="cat-n">3</span></button></div>
+    <div id="case-grid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"><a href="case-joburg-theatre-l-acoustics-installation.html" class="tile reveal tile-big" data-cat="theatre"><span class="tile-img"><img src="./assets/cs-joburg-theatre-l-acoustics-installation-4.webp" alt="Joburg Theatre L-Acoustics Installation" width="1400" height="1050"></span><span class="tile-cap"><span class="tile-title">Joburg Theatre L-Acoustics Installation</span><span class="tile-meta">Theatres · Braamfontein, Johannesburg</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a><a href="case-solar-for-lonehill-home.html" class="tile reveal" data-cat="power"><span class="tile-img"><img src="./assets/cs-solar-for-lonehill-home-1.webp" alt="Solar for Lonehill home" width="1167" height="777"></span><span class="tile-cap"><span class="tile-title">Solar for Lonehill home</span><span class="tile-meta">Solar and power · Lonehill</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a><a href="case-back-up-power-solar-solution-at-residential-estate.html" class="tile reveal" data-cat="power"><span class="tile-img"><img src="./assets/cs-back-up-power-solar-solution-at-residential-estate-1.webp" alt="Back-Up Power &amp; Solar Solution at Residential Estate" width="778" height="518"></span><span class="tile-cap"><span class="tile-title">Back-Up Power &amp; Solar Solution at Residential Estate</span><span class="tile-meta">Solar and power · Centurion</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a><a href="case-newzroom-afrikas-new-studio.html" class="tile reveal" data-cat="studio"><span class="tile-img"><img src="./assets/cs-newzroom-afrikas-new-studio-1.webp" alt="Newzroom Afrika’s new studio" width="1200" height="800" loading="lazy"></span><span class="tile-cap"><span class="tile-title">Newzroom Afrika’s new studio</span><span class="tile-meta">Studios · Oak Avenue, Randburg</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a><a href="case-3ci-lit-up-stairways.html" class="tile reveal" data-cat="church"><span class="tile-img"><img src="./assets/cs-3ci-lit-up-stairways-1.webp" alt="3Ci Lit Up Stairways" width="1200" height="800" loading="lazy"></span><span class="tile-cap"><span class="tile-title">3Ci Lit Up Stairways</span><span class="tile-meta">Churches · Zwavelport, Pretoria East</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a><a href="case-the-durban-university-of-technology.html" class="tile reveal" data-cat="education"><span class="tile-img"><img src="./assets/cs-the-durban-university-of-technology-1.webp" alt="The Durban University of Technology" width="900" height="600" loading="lazy"></span><span class="tile-cap"><span class="tile-title">The Durban University of Technology</span><span class="tile-meta">Education · Durban</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a><a href="case-solar-installation-private-home.html" class="tile reveal" data-cat="power"><span class="tile-img"><img src="./assets/cs-solar-installation-private-home-1.webp" alt="Solar Installation Private Home" width="900" height="600" loading="lazy"></span><span class="tile-cap"><span class="tile-title">Solar Installation Private Home</span><span class="tile-meta">Solar and power · Private home</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a><a href="case-commercial-installations.html" class="tile reveal" data-cat="power"><span class="tile-img"><img src="./assets/cs-commercial-installations-1.webp" alt="Commercial Installations" width="900" height="600" loading="lazy"></span><span class="tile-cap"><span class="tile-title">Commercial Installations</span><span class="tile-meta">Solar and power · Commercial premises</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a><a href="case-north-west-university-audio-installation.html" class="tile reveal" data-cat="education"><span class="tile-img"><img src="./assets/cs-north-west-university-audio-installation-1.webp" alt="North-West University Audio Installation" width="1200" height="800" loading="lazy"></span><span class="tile-cap"><span class="tile-title">North-West University Audio Installation</span><span class="tile-meta">Education · Potchefstroom</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a><a href="case-church-install-at-lubumbashi-congo.html" class="tile reveal" data-cat="church"><span class="tile-img"><img src="./assets/cs-church-install-at-lubumbashi-congo-1.webp" alt="Church at Lubumbashi, Congo" width="1200" height="800" loading="lazy"></span><span class="tile-cap"><span class="tile-title">Church at Lubumbashi, Congo</span><span class="tile-meta">Churches · Lubumbashi, Congo</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a><a href="case-crc-johannesburg.html" class="tile reveal" data-cat="church"><span class="tile-img"><img src="./assets/cs-crc-johannesburg-1.webp" alt="CRC Johannesburg" width="1200" height="800" loading="lazy"></span><span class="tile-cap"><span class="tile-title">CRC Johannesburg</span><span class="tile-meta">Churches · Fourways, Johannesburg</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a><a href="case-fire-ice-zambia.html" class="tile reveal" data-cat="architectural"><span class="tile-img"><img src="./assets/cs-fire-ice-zambia-1.webp" alt="Fire &amp; Ice Zambia" width="1200" height="800" loading="lazy"></span><span class="tile-cap"><span class="tile-title">Fire &amp; Ice Zambia</span><span class="tile-meta">Architectural · Ndola, Zambia</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a><a href="case-supersport.html" class="tile reveal" data-cat="studio"><span class="tile-img"><img src="./assets/cs-supersport-1.webp" alt="SuperSport" width="1200" height="800" loading="lazy"></span><span class="tile-cap"><span class="tile-title">SuperSport</span><span class="tile-meta">Studios · Studio 6</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a><a href="case-soweto-theatre.html" class="tile reveal" data-cat="theatre"><span class="tile-img"><img src="./assets/cs-soweto-theatre-1.webp" alt="Soweto Theatre" width="800" height="533" loading="lazy"></span><span class="tile-cap"><span class="tile-title">Soweto Theatre</span><span class="tile-meta">Theatres · Soweto</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a><a href="case-atlas-studio.html" class="tile reveal" data-cat="studio"><span class="tile-img"><img src="./assets/cs-atlas-studio-1.webp" alt="Atlas Studio" width="1280" height="876" loading="lazy"></span><span class="tile-cap"><span class="tile-title">Atlas Studio</span><span class="tile-meta">Studios · Milpark, Johannesburg</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a><a href="case-steyn-city.html" class="tile reveal" data-cat="education"><span class="tile-img"><img src="./assets/cs-steyn-city-1.webp" alt="Steyn City" width="1200" height="800" loading="lazy"></span><span class="tile-cap"><span class="tile-title">Steyn City</span><span class="tile-meta">Education · Steyn City School</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a><a href="case-sun-city-gardens.html" class="tile reveal" data-cat="architectural"><span class="tile-img"><img src="./assets/cs-sun-city-gardens-1.webp" alt="Sun City Gardens" width="1200" height="800" loading="lazy"></span><span class="tile-cap"><span class="tile-title">Sun City Gardens</span><span class="tile-meta">Architectural · Cascades Gardens, Sun City</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a><a href="case-tented-restaurant.html" class="tile reveal" data-cat="architectural"><span class="tile-img"><img src="./assets/cs-tented-restaurant-1.webp" alt="Tented Restaurant" width="1200" height="800" loading="lazy"></span><span class="tile-cap"><span class="tile-title">Tented Restaurant</span><span class="tile-meta">Architectural · DRC Congo</span><span class="tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span></span></a></div>
+  </div>
+</section>
+
+<section id="talk" class="on-dark relative py-20 lg:py-24 bg-stage-900 text-white overflow-hidden">
+  <div class="parallax absolute inset-0" style="background-image:url('./assets/hero-stage.webp')"></div>
+  <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(7,8,11,.9) 0%, rgba(7,8,11,.76) 50%, rgba(7,8,11,.92) 100%)"></div>
+  <div class="relative max-w-5xl mx-auto px-5 lg:px-8 text-center reveal">
+    <h2 class="font-display font-bold text-4xl sm:text-5xl leading-[1.05]">Whether you are a theatre manager or a supplier.</h2>
+    <p class="mt-6 text-lg text-white/85 max-w-2xl mx-auto">Need assistance in your venue, or help for an installation? The Install Crew will not disappoint, with outstanding workmanship carried out by a team who care.</p>
+    <div class="mt-9 flex flex-wrap justify-center gap-4">
+      <a href="#contact" class="btn btn-white px-7"><i class="fas fa-envelope"></i> Send us an email</a>
+      <a href="tel:+27117945023" class="btn btn-outline px-7"><i class="fas fa-phone"></i> 011 794 5023</a>
+      <a href="tel:+27836292482" class="btn btn-outline px-7"><i class="fas fa-mobile-screen"></i> +27 83 629 2482</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="relative py-24 lg:py-32 bg-paper">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <h2 class="font-display font-bold text-4xl sm:text-5xl leading-[1.06] text-stage-900">Contact Us</h2>
+      <div class="cue mt-7"></div>
+      <p class="mt-7 text-lg">Whether you are a theatre manager and need assistance in your venue or a supplier requesting help for an installation, send us an email or give us a call.</p>
+    </div>
+    <div class="mt-14 grid lg:grid-cols-5 gap-8">
+      <div class="on-dark reveal lg:col-span-2 relative overflow-hidden rounded-[14px] bg-stage-900 text-white">
+        <span class="truss" aria-hidden="true"></span>
+        <div class="p-8 sm:p-10">
+          <img src="./assets/logo-white.png" alt="The Install Crew" width="373" height="170" class="h-16 w-auto">
+          <ul class="mt-9 space-y-6">
+            <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-full bg-white text-stage-950 flex items-center justify-center"><i class="fas fa-phone"></i></span><div><div class="text-sm text-white/80 font-bold">Tel</div><a href="tel:+27117945023" class="flink flex items-center min-h-[40px] font-bold text-lg">011 794 5023</a><a href="tel:+27836292482" class="flink flex items-center min-h-[40px] font-bold text-lg">+27 83 629 2482</a></div></li>
+            <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-full bg-white text-stage-950 flex items-center justify-center"><i class="fas fa-envelope"></i></span><div class="min-w-0"><div class="text-sm text-white/80 font-bold">E-mail</div><a href="mailto:jakes@installcrew.co.za" class="flink flex items-center min-h-[40px] font-bold break-all">jakes@installcrew.co.za</a><a href="mailto:rob@installcrew.co.za" class="flink flex items-center min-h-[40px] font-bold break-all">rob@installcrew.co.za</a></div></li>
+            <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-full bg-white text-stage-950 flex items-center justify-center"><i class="fas fa-file-invoice"></i></span><div class="min-w-0"><div class="text-sm text-white/80 font-bold">Account enquiries</div><a href="mailto:accounts@installcrew.co.za" class="flink flex items-center min-h-[40px] font-bold break-all">accounts@installcrew.co.za</a></div></li>
+            <li class="flex gap-4"><span class="shrink-0 w-11 h-11 rounded-full bg-white text-stage-950 flex items-center justify-center"><i class="fas fa-location-dot"></i></span><div><div class="text-sm text-white/80 font-bold">Address</div><p class="font-bold leading-snug mt-1">Block C, Unit 1, Kimbult Industrial Park.<br>9 Zeiss Road, Laserpark, Honeydew, 2040</p></div></li>
+          </ul>
+          <div class="mt-8 flex gap-3">
+            <a href="https://www.facebook.com/The-Install-Crew-188549891848575" target="_blank" rel="noopener" class="soc w-11 h-11 rounded-full bg-white/10 flex items-center justify-center" aria-label="The Install Crew on Facebook"><i class="fab fa-facebook-f"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <form id="contact-form" class="reveal r2 lg:col-span-3 rounded-[14px] border-[1.5px] border-line p-8 sm:p-10 space-y-5 bg-white shadow-xl shadow-stage-900/5" data-subject="Website enquiry" action="javascript:void(0)"><div style="position:absolute;left:-9999px;top:-9999px;height:0;width:0;overflow:hidden;"><input type="text" name="website_url_hp" tabindex="-1" autocomplete="off"></div>
+        <h3 class="font-display font-bold text-3xl text-stage-900">Send Us An Email</h3>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div><label class="label" for="c-name">Your Name (required)</label><input id="c-name" name="Name" class="field" required autocomplete="name"></div>
+          <div><label class="label" for="c-email">Your Email (required)</label><input id="c-email" name="Email" type="email" class="field" required autocomplete="email"></div>
+        </div>
+        <div><label class="label" for="c-topic">Service</label><select id="c-topic" name="Service" class="field"><option value="">Choose a service (optional)</option><option>Electrical Installations</option><option>Electrical Maintenance</option><option>Electrical Backup Systems</option><option>Compliance Certificates</option><option>Theatre Lighting Installations</option><option>School Lighting Systems</option><option>Studio Lighting Installations</option><option>Church Lighting Installations</option><option>Audio-Visual Installations</option><option>Architectural Installations</option><option>Solar Panel Installations</option></select></div>
+        <div><label class="label" for="c-msg">Your Message</label><textarea id="c-msg" name="Message" rows="5" class="field"></textarea></div>
+        <div class="vpc-spam-check" style="margin-top:12px;margin-bottom:8px;"><label for="vpc-spam" class="label">Spam check: what is 6 + 2? *</label><input id="vpc-spam" type="text" inputmode="numeric" name="antispam_answer" required autocomplete="off" placeholder="Your answer" class="field"></div><button type="submit" class="btn btn-ink w-full sm:w-auto px-8"><i class="fas fa-paper-plane"></i> Send</button>
+        <p class="text-sm text-ink-500">Your message opens in your email app, addressed to jakes@installcrew.co.za. Nothing is sent until you press send there.</p>
+        <p class="form-status rounded-md bg-paper text-stage-900 px-4 py-3 text-sm font-bold" role="status"></p>
+      </form>
+    </div>
+    <div class="mt-8 rounded-[14px] overflow-hidden border-[1.5px] border-line reveal">
+      
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+
+<section class="fade-up" style="background:#e5e7eb;"><iframe src="https://www.google.com/maps?q=Kimbult%20Industrial%20Park%2C%209%20Zeiss%20Road%2C%20Laserpark%2C%20Honeydew%2C%202040&output=embed" width="100%" height="400" style="border:0;display:block;" allowfullscreen loading="lazy" title="Kimbult Industrial Park, 9 Zeiss Road, Laserpark, Honeydew, 2040"></iframe></section>
+<footer class="relative bg-stage-950 text-white/80 pb-28 overflow-hidden">
+  <span class="truss" aria-hidden="true"></span>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-16 grid sm:grid-cols-2 lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-5">
+      <a href="index.html" class="inline-block" aria-label="The Install Crew home"><img src="./assets/logo-white.png" alt="The Install Crew" width="373" height="170" class="h-16 w-auto"></a>
+      <p class="mt-5 font-display font-bold text-xl text-white">Specialised electrical installations and maintenance.</p>
+      <p class="mt-4 text-[.95rem] leading-relaxed max-w-sm">Servicing theatres, studios, schools, houses of worship, commercial markets and residences.</p>
+    </div>
+    <div class="lg:col-span-3">
+      <h4 class="font-display font-bold text-lg text-white">Explore</h4>
+      <ul class="mt-4 text-[.95rem]">
+        <li><a href="index.html" class="flink inline-flex items-center min-h-[40px]">Home</a></li>
+        <li><a href="index.html#about" class="flink inline-flex items-center min-h-[40px]">About us</a></li>
+        <li><a href="index.html#services" class="flink inline-flex items-center min-h-[40px]">Services</a></li>
+        <li><a href="case-studies.html" class="flink inline-flex items-center min-h-[40px]">Case studies</a></li>
+        <li><a href="#contact" class="flink inline-flex items-center min-h-[40px]">Contact us</a></li>
+        <li><a href="https://www.facebook.com/The-Install-Crew-188549891848575" target="_blank" rel="noopener" class="flink inline-flex items-center gap-2 min-h-[40px]"><i class="fab fa-facebook-f"></i> Facebook</a></li>
+      </ul>
+    </div>
+    <div class="lg:col-span-4">
+      <h4 class="font-display font-bold text-lg text-white">Contact</h4>
+      <ul class="mt-4 text-[.95rem] space-y-1">
+        <li><a href="tel:+27117945023" class="flink inline-flex items-center gap-3 min-h-[40px]"><i class="fas fa-phone text-tung"></i> 011 794 5023</a></li>
+        <li><a href="tel:+27836292482" class="flink inline-flex items-center gap-3 min-h-[40px]"><i class="fas fa-mobile-screen text-tung"></i> +27 83 629 2482</a></li>
+        <li><a href="mailto:jakes@installcrew.co.za" class="flink inline-flex items-center gap-3 min-h-[40px] break-all"><i class="fas fa-envelope text-tung"></i> jakes@installcrew.co.za</a></li>
+        <li><a href="mailto:rob@installcrew.co.za" class="flink inline-flex items-center gap-3 min-h-[40px] break-all"><i class="fas fa-envelope text-tung"></i> rob@installcrew.co.za</a></li>
+        <li class="flex gap-3 pt-2"><i class="fas fa-location-dot text-tung mt-1"></i><span>Block C, Unit 1, Kimbult Industrial Park, 9 Zeiss Road, Laserpark, Honeydew, 2040</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 mt-14 pt-8 border-t border-white/15 text-sm leading-relaxed flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+    <p>&copy; 2026 The Install Crew. All Rights Reserved.</p>
+    <p>Website by <a href="https://vantagepc.co.za" target="_blank" rel="noopener" class="flink inline-flex items-center min-h-[40px] underline underline-offset-4">Vantage Point Consulting</a></p>
+  </div>
+</footer>
+
+<a id="call-float" href="tel:+27117945023" aria-label="Call The Install Crew on 011 794 5023"><i class="fas fa-phone"></i><span class="tip">Call 011 794 5023</span></a>
+<button id="to-top" class="fixed left-[28px] bottom-[92px] z-40 w-11 h-11 rounded-full text-white" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+(function(){
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nav=document.getElementById('main-nav');
+  var toTop=document.getElementById('to-top');
+  function onScroll(){
+    var y=window.scrollY;
+    nav.classList.toggle('scrolled', y>40 || nav.classList.contains('menu-open'));
+    toTop.classList.toggle('show', y>600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:(RM?'auto':'smooth')}); });
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id=a.getAttribute('href'); if(id.length<2) return;
+      var el=document.querySelector(id); if(!el) return;
+      e.preventDefault();
+      window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 70, behavior:(RM?'auto':'smooth')});
+    });
+  });
+
+  var burger=document.getElementById('burger'), menu=document.getElementById('mobile-menu');
+  function setMenu(open){ menu.classList.toggle('open', open); burger.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open?'Close menu':'Open menu'); nav.classList.toggle('menu-open', open); if(open) nav.classList.add('scrolled'); else onScroll(); }
+  burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
+  menu.querySelectorAll('.mobile-link').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+
+  var io=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.1, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // Services desk: the faders and the name pills bring up the same service.
+  var panels=document.querySelectorAll('.svc-panel'), ctrls=document.querySelectorAll('[data-svc]');
+  function pick(i){
+    panels.forEach(function(p,k){ p.classList.toggle('on', k===i); });
+    ctrls.forEach(function(c){ c.setAttribute('aria-selected', (+c.dataset.svc)===i); });
+  }
+  ctrls.forEach(function(c){ c.addEventListener('click', function(){ pick(+c.dataset.svc); }); });
+  if(panels.length) pick(0);
+
+  // Case studies page: show one kind of work at a time.
+  var catBtns=document.querySelectorAll('.cat-btn'), grid=document.getElementById('case-grid');
+  catBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var w=b.dataset.cat;
+      catBtns.forEach(function(o){ o.setAttribute('aria-pressed', o===b); });
+      grid.querySelectorAll('.tile').forEach(function(t){ t.hidden=(w!=='all' && t.dataset.cat!==w); t.classList.add('in'); });
+    });
+  });
+
+  // The form opens the visitor's mail client addressed to jakes@installcrew.co.za, the first
+  // address the company lists. The anti-spam listener (injected later) runs after this one and
+  // cancels the submit when it fails, so the hand-off waits a tick and checks defaultPrevented.
+  var form=document.getElementById('contact-form');
+  if(form){
+    var status=form.querySelector('.form-status');
+    form.addEventListener('submit', function(ev){
+      setTimeout(function(){
+        if(ev.defaultPrevented) return;
+        var lines=[];
+        Array.prototype.forEach.call(form.elements, function(el){
+          if(!el.name || el.name==='website_url_hp' || el.name==='antispam_answer' || el.type==='submit') return;
+          if(el.value.trim()) lines.push(el.name+': '+el.value.trim());
+        });
+        var who=(form.elements['Name']||{}).value||'';
+        var subject=form.dataset.subject+(who?' from '+who:'');
+        window.location.href='mailto:jakes@installcrew.co.za?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+        status.textContent='Thank you. Your email app has opened with your message addressed to jakes@installcrew.co.za. Just press send.';
+        status.classList.add('show');
+      }, 0);
+    });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var _lt=Date.now();
+  var _ans=8;
+  document.querySelectorAll('form').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      var hp=f.querySelector('[name="website_url_hp"]');
+      if(hp&&hp.value){e.preventDefault();return false;}
+      if(Date.now()-_lt<3000){e.preventDefault();alert('Please wait a moment before submitting.');return false;}
+      var ma=f.querySelector('[name="antispam_answer"]');
+      if(ma&&parseInt(ma.value)!==_ans){e.preventDefault();alert('Incorrect answer. Please try again.');ma.focus();return false;}
+    });
+  });
+})();
+</script>
+
+<!-- Chatbot Widget -->
+<style>
+  #chatbot-btn { position:fixed; bottom:24px; right:24px; width:62px; height:62px; border-radius:50%; overflow:hidden; padding:0; display:flex; align-items:center; justify-content:center; background:#ffffff; color:#fff; border:2px solid #0d0f14; cursor:pointer; box-shadow:0 4px 18px rgba(0,0,0,0.30); font-size:26px; z-index:1000; transition:transform .3s ease-out, box-shadow .3s ease-out, background-color .3s ease-out; }
+  #chatbot-btn-logo { width:78%; height:78%; object-fit:contain; display:block; }
+  #chatbot-label { position:fixed; bottom:98px; right:24px; background:#0d0f14; color:#ffffff; font-weight:700; font-size:13px; padding:8px 16px; border-radius:20px; cursor:pointer; z-index:1000; box-shadow:0 4px 14px rgba(0,0,0,0.28); white-space:nowrap; font-family:inherit; }
+  #chatbot-btn:hover { transform:scale(1.1); box-shadow:0 6px 25px rgba(0,0,0,0.3); }
+  #chatbot-window { position:fixed; bottom:100px; right:12px; width:min(360px,calc(100vw - 24px)); max-height:min(480px,calc(100dvh - 140px)); background:#fff; border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,0.15); z-index:1000; display:none; flex-direction:column; overflow:hidden; border:1px solid #e2e8f0; }
+  #chatbot-window.open { display:flex; }
+  #chat-header { background:#0d0f14; color:#fff; padding:16px 16px 12px; }
+  #chat-header h3 { margin:0; font-size:15px; font-weight:700; color:#fff; font-family:inherit; }
+  #chat-header p { margin:3px 0 0; font-size:11px; color:rgba(255,255,255,0.85); }
+  #chat-header .status { display:inline-block; width:8px; height:8px; background:#4ade80; border-radius:50%; margin-right:6px; }
+  #chat-messages { flex:1; overflow-y:auto; padding:14px; min-height:160px; max-height:260px; }
+  .chat-msg { max-width:82%; padding:10px 14px; border-radius:14px; margin-bottom:8px; font-size:13px; line-height:1.5; }
+  .chat-bot { background:#f1f5f9; color:#334155; border-bottom-left-radius:4px; }
+  .chat-user { background:#0d0f14; color:#fff; margin-left:auto; border-bottom-right-radius:4px; }
+  .chat-typing { background:#f1f5f9; color:#94a3b8; border-bottom-left-radius:4px; font-style:italic; }
+  #chat-quick { border-top:1px solid #f1f5f9; padding:8px 14px; display:flex; flex-wrap:wrap; gap:4px; }
+  .chat-chip { padding:5px 10px; border:1px solid #e2e8f0; background:#fff; color:#475569; border-radius:20px; cursor:pointer; font-size:11px; transition:background-color .2s ease-out, border-color .2s ease-out, color .2s ease-out; white-space:nowrap; }
+  .chat-chip:hover { background:#0d0f14; color:#fff; border-color:#0d0f14; }
+  #chat-input-row { display:flex; border-top:1px solid #e2e8f0; }
+  #chat-input { flex:1; border:none; padding:12px 14px; font-size:13px; outline:none; color:#0f172a; background:#fff; caret-color:#0f172a; }
+  #chat-input::placeholder { color:#94a3b8; }
+  #chat-send { background:#0d0f14; color:#fff; border:none; padding:12px 16px; cursor:pointer; font-size:14px; }
+  #chat-send:hover { opacity:0.9; }
+
+  /* --- floating widget stack (standard across all builds) --- */
+  #scrollTop, #scroll-top, .scroll-top, #backToTop, #back-to-top, .back-to-top { bottom:148px !important; right:24px !important; z-index:999 !important; }
+  @media (max-width:640px) {
+    #scrollTop, #scroll-top, .scroll-top, #backToTop, #back-to-top, .back-to-top { bottom:144px !important; right:18px !important; }
+  }
+  /* stand down while the chat panel or a full-screen drawer is open */
+  body.chat-open #scrollTop, body.chat-open #scroll-top, body.chat-open .scroll-top, body.chat-open #backToTop, body.chat-open #back-to-top, body.chat-open .back-to-top
+  { opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
+  body.overlay-open #scrollTop, body.overlay-open #scroll-top, body.overlay-open .scroll-top, body.overlay-open #backToTop, body.overlay-open #back-to-top, body.overlay-open .back-to-top,
+  body.overlay-open #chatbot-btn, body.overlay-open #chatbot-label, body.overlay-open #chatbot-window
+  { opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
+</style>
+
+<div id="chatbot-label" onclick="toggleChat()">Chat to us 👋</div><script>(function(){var l=document.getElementById('chatbot-label');function f(){var b=innerHeight+scrollY>=document.documentElement.scrollHeight-140;l.style.visibility=b?'hidden':'';}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();</script><button id="chatbot-btn" onclick="toggleChat()" aria-label="Chat with The Install Crew"><img id="chatbot-btn-logo" src="./assets/mark-256.png" alt="The Install Crew" style="width:100%;height:100%;border-radius:50%;object-fit:cover"><span id="chatbot-btn-close" style="display:none;font-size:24px;line-height:1;color:#0d0f14;">✕</span></button>
+<div id="chatbot-window">
+  <div id="chat-header">
+    <h3><span class="status"></span>The Install Crew</h3>
+    <p>Usually replies instantly</p>
+  </div>
+  <div id="chat-messages">
+    <div class="chat-msg chat-bot">Hi! 👋 Welcome to The Install Crew — ask me about our electrical, lighting, audio-visual and solar installations, or how to reach the team — or type your own question below.</div>
+  </div>
+  <div id="chat-quick">
+    <button class="chat-chip" onclick="askChip('What services do you offer?')">Services</button>
+    <button class="chat-chip" onclick="askChip('Who are you?')">About</button>
+    <button class="chat-chip" onclick="askChip('Where are you located?')">Location</button>
+    <button class="chat-chip" onclick="askChip('How do I contact you?')">Contact</button>
+  </div>
+  <div id="chat-input-row">
+    <input id="chat-input" type="text" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button id="chat-send" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<script>
+var chatKB = [{"keywords": ["who", "about", "company", "tell me about"], "answer": "We're The Install Crew! The Install Crew is a professional specialised electrical installation and maintenance company servicing theatres, studios, schools, houses of worship, commercial markets and residences. Formerly known as DimBright, it was established by Jacob Mogale in 2008 and partnered with DWR Distribution in 2018."}, {"keywords": ["hello", "hi", "hey", "good morning", "good afternoon"], "answer": "Hello! Welcome to The Install Crew. How can I help you today?"}, {"keywords": ["thank", "thanks", "cheers", "appreciate"], "answer": "You're welcome! Is there anything else I can help you with?"}, {"keywords": ["bye", "goodbye", "later", "that's all"], "answer": "Thanks for chatting! Don't hesitate to reach out if you need anything. Have a great day!"}, {"keywords": ["service", "offer", "do you", "what do", "provide", "help with"], "answer": "We offer: Electrical Installations, Electrical Maintenance, Electrical Backup Systems, Compliance Certificates, Theatre Lighting Installations, School Lighting Systems, Studio Lighting Installations, Church Lighting Installations, Audio-Visual Installations, Architectural Installations, Solar Panel Installations. Would you like details on any specific service?"}, {"keywords": ["electrical", "installations"], "answer": "Electrical Installations: Jacob and his team look forward to assisting with any electrical installation, including audio, lighting and AV installs."}, {"keywords": ["electrical", "maintenance"], "answer": "Electrical Maintenance: The Install Crew have built a reputable name for lighting and dimmer installations, electrical maintenance, rewiring and the servicing of existing gear."}, {"keywords": ["electrical", "backup", "systems"], "answer": "Electrical Backup Systems: The Install Crew are able to supply and install back-up generators for commercial use. This is becoming a priority for both small and large businesses."}, {"keywords": ["theatre", "lighting", "installations"], "answer": "Theatre Lighting Installations: Whether you are a theatre manager and need assistance in your venue or a supplier requesting help for an installation, The Install Crew will not disappoint."}, {"keywords": ["contact", "phone", "call", "email", "reach", "number", "address", "location", "where"], "answer": "Here's how to reach us:<br>\ud83d\udcde <a href=\"tel:0117945023\" style=\"color:#0d0f14;text-decoration:underline\">011 794 5023</a><br>\ud83d\udcde <a href=\"tel:+27836292482\" style=\"color:#0d0f14;text-decoration:underline\">+27 83 629 2482</a><br>\u2709\ufe0f <a href=\"mailto:jakes@installcrew.co.za\" style=\"color:#0d0f14;text-decoration:underline\">jakes@installcrew.co.za</a><br>\ud83d\udccd Block C, Unit 1, Kimbult Industrial Park, 9 Zeiss Road, Laserpark, Honeydew, 2040"}, {"keywords": ["price", "cost", "quote", "how much", "fee", "rate", "charge", "afford"], "answer": "We'd be happy to provide a free quote! Call us at <a href=\"tel:0117945023\" style=\"color:#0d0f14;text-decoration:underline\">011 794 5023</a> or email <a href=\"mailto:jakes@installcrew.co.za\" style=\"color:#0d0f14;text-decoration:underline\">jakes@installcrew.co.za</a>, or fill out the contact form on this page."}, {"keywords": ["emergency", "urgent", "asap", "now", "immediately", "today"], "answer": "For urgent matters, call us now at <a href=\"tel:0117945023\" style=\"color:#0d0f14;text-decoration:underline;font-weight:bold\">011 794 5023</a>."}];
+
+function toggleChat(){
+  var w=document.getElementById('chatbot-window');
+  w.classList.toggle('open');
+  var _o=w.classList.contains('open');var _lg=document.getElementById('chatbot-btn-logo');if(_lg)_lg.style.display=_o?'none':'block';document.getElementById('chatbot-btn-close').style.display=_o?'block':'none';document.getElementById('chatbot-label').style.display=_o?'none':'block';document.body.classList.toggle('chat-open',_o);
+  if(w.classList.contains('open'))document.getElementById('chat-input').focus();
+}
+
+function addMsg(from,text){
+  var m=document.getElementById('chat-messages');
+  var d=document.createElement('div');
+  d.className='chat-msg '+(from==='user'?'chat-user':'chat-bot');
+  if(from==='user'){ d.textContent=text; }
+  else { d.innerHTML=text; }
+  m.appendChild(d);
+  m.scrollTop=m.scrollHeight;
+}
+
+function showTyping(){
+  var m=document.getElementById('chat-messages');
+  var d=document.createElement('div');
+  d.className='chat-msg chat-typing';
+  d.id='typing';
+  d.textContent='Typing...';
+  m.appendChild(d);
+  m.scrollTop=m.scrollHeight;
+}
+
+function hideTyping(){
+  var t=document.getElementById('typing');
+  if(t)t.remove();
+}
+
+function findAnswer(q){
+  var ql=q.toLowerCase().split(/\s+/);
+  var best=null, bestScore=0;
+  for(var i=0;i<chatKB.length;i++){
+    var score=0;
+    var keys=chatKB[i].keywords;
+    for(var j=0;j<keys.length;j++){
+      for(var w=0;w<ql.length;w++){
+        if(ql[w]===keys[j] || ql[w].indexOf(keys[j])!==-1) score+=2;
+      }
+    }
+    if(score>bestScore){ bestScore=score; best=chatKB[i]; }
+  }
+  if(best && bestScore>0) return best.answer;
+  return "That\'s a great question! I might not have the full details on that, but our team can definitely help. Give us a call at 011 794 5023 or email jakes@installcrew.co.za and we\'ll get right back to you.";
+}
+
+function sendMsg(){
+  var inp=document.getElementById('chat-input');
+  var q=inp.value.trim();
+  if(!q)return;
+  addMsg('user',q);
+  inp.value='';
+  showTyping();
+  setTimeout(function(){
+    hideTyping();
+    addMsg('bot',findAnswer(q));
+  },800);
+}
+
+function askChip(q){
+  document.getElementById('chat-input').value=q;
+  sendMsg();
+}
+</script>
+
+<script>
+(function(){
+  var b=document.body;
+  var sync=function(){ b.classList.toggle('overlay-open', b.style.overflow==='hidden'); };
+  if (window.MutationObserver) {
+    new MutationObserver(sync).observe(b, {attributes:true, attributeFilter:['style']});
+  }
+  sync();
+})();
+</script>
+
+</body>
+</html>
